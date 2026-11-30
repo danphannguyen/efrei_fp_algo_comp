@@ -12,8 +12,8 @@ CFLAGS = -std=c11 -O2 -Wall -Wextra
 
 tout: main exemple lanceur_memoire
 
-main: main.c E1.c E1.h commun.c commun.h
-	$(CC) $(CFLAGS) -o main main.c E1.c commun.c
+main: main.c E1.c E1.h E2.c E2.h commun.c commun.h
+	$(CC) $(CFLAGS) -o main main.c E1.c E2.c commun.c
 
 exemple: exemple.c commun.c commun.h
 	$(CC) $(CFLAGS) -o exemple exemple.c commun.c

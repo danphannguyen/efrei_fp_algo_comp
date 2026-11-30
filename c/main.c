@@ -5,6 +5,7 @@
 
 #include "commun.h"
 #include "E1.h"
+#include "E2.h"
 
 int main(int argument_compteur, char *argument_valeur[])
 {
@@ -21,12 +22,16 @@ int main(int argument_compteur, char *argument_valeur[])
         mode_tout = 1;
     }
 
-    if (strcmp(argument_valeur[1], "E1") != 0) {
+    if (strcmp(argument_valeur[1], "E1") == 0) {
+        initialiser_e1();
+        placer_e1(0);
+    } else if (strcmp(argument_valeur[1], "E2") == 0) {
+        initialiser_e2();
+        placer_e2(0);
+        liberer_e2();
+    } else {
         erreur("algorithme inconnu : '%s'", argument_valeur[1]);
     }
-
-    initialiser_e1();
-    placer_e1(0);
 
     if (mode_tout) {
         printf("SOLUTIONS %d\n", solution_compteur);
