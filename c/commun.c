@@ -12,6 +12,7 @@
 #include "commun.h"
 
 #include <errno.h>
+#include <limits.h>
 #include <stdarg.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -183,4 +184,22 @@ void *allouer(size_t nombre, size_t taille)
                nombre * taille);
     }
     return memoire;
+}
+
+/* ------------------------------------------------------------------ */
+/* 5. Inputs                                                          */
+/* ------------------------------------------------------------------ */
+
+int valider_parametre_N(const char *texte)
+{
+    long long valeur;
+
+    if (!texte_vers_entier(texte, &valeur)) {
+        erreur("N doit etre un entier valide (recu : '%s')", texte != NULL ? texte : "");
+    }
+    if (valeur < 1 || valeur > INT_MAX) {
+        erreur("N doit etre un entier superieur ou egal a 1 (recu : %lld)", valeur);
+    }
+
+    return (int)valeur;
 }

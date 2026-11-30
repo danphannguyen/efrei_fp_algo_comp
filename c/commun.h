@@ -23,7 +23,7 @@
 #include <stddef.h>
 
 /* ------------------------------------------------------------------ */
-/* 1. Mesure du temps                                                  */
+/* 1. Mesure du temps                                                 */
 /* ------------------------------------------------------------------ */
 
 /*
@@ -58,7 +58,7 @@ void afficher_temps(const char *cle, double duree_ms);
 void erreur(const char *format, ...);
 
 /* ------------------------------------------------------------------ */
-/* 3. Lecture de fichier                                               */
+/* 3. Lecture de fichier                                              */
 /* ------------------------------------------------------------------ */
 
 /*
@@ -107,7 +107,7 @@ int decouper(char *ligne, char *mots[], int maximum);
 int texte_vers_entier(const char *texte, long long *resultat);
 
 /* ------------------------------------------------------------------ */
-/* 4. Mémoire                                                          */
+/* 4. Mémoire                                                         */
 /* ------------------------------------------------------------------ */
 
 /*
@@ -121,5 +121,21 @@ int texte_vers_entier(const char *texte, long long *resultat);
  *     free(tableau);
  */
 void *allouer(size_t nombre, size_t taille);
+
+/* ------------------------------------------------------------------ */
+/* 5. Inputs                                                          */
+/* ------------------------------------------------------------------ */
+
+/*
+ * Valide et convertit le paramètre N (chaîne issue de argv) :
+ * - N doit être un entier valide (pas de texte, flottant ou dépassement) ;
+ * - N doit être supérieur ou égal à 1 (et tenir dans un int).
+ *
+ * En cas d'erreur, affiche un message sur stderr et arrête le programme
+ * avec le code 1. Renvoie la valeur entière de N sinon.
+ */
+int valider_parametre_N(const char *texte);
+
+
 
 #endif
