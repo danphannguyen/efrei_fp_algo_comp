@@ -1,13 +1,13 @@
 #include <stdio.h>
 #include <string.h>
 
+#include <stdlib.h>
+
 #include "commun.h"
+#include "E1.h"
 
 int main(int argument_compteur, char *argument_valeur[])
 {
-    int n;
-    int mode_tout = 0;
-
     if (argument_compteur != 3 && argument_compteur != 4) {
         erreur("utilisation : %s <algorithme> <N> [tout]", argument_valeur[0]);
     }
@@ -21,6 +21,25 @@ int main(int argument_compteur, char *argument_valeur[])
         mode_tout = 1;
     }
 
-    printf("OK algorithme=%s N=%d mode_tout=%d\n", argument_valeur[1], n, mode_tout);
+    if (strcmp(argument_valeur[1], "E1") != 0) {
+        erreur("algorithme inconnu : '%s'", argument_valeur[1]);
+    }
+
+    initialiser_e1();
+    placer_e1(0);
+
+    if (mode_tout) {
+        printf("SOLUTIONS %d\n", solution_compteur);
+    } else if (solution_compteur > 0) {
+        printf("SOLUTION");
+        for (int l = 0; l < n; l++)
+            printf(" %d", colonnes_camera[l]);
+        printf("\n");
+    } else {
+        printf("AUCUNE_SOLUTION\n");
+    }
+    printf("NOEUDS %d\n", camera_compteur);
+
+    free(colonnes_camera);
     return 0;
 }
