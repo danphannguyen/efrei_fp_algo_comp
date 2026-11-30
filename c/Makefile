@@ -10,7 +10,10 @@
 CC = gcc
 CFLAGS = -std=c11 -O2 -Wall -Wextra
 
-tout: exemple lanceur_memoire
+tout: main exemple lanceur_memoire
+
+main: main.c E1.c E1.h commun.c commun.h
+	$(CC) $(CFLAGS) -o main main.c E1.c commun.c
 
 exemple: exemple.c commun.c commun.h
 	$(CC) $(CFLAGS) -o exemple exemple.c commun.c
@@ -21,4 +24,4 @@ lanceur_memoire: lanceur_memoire.c
 	$(CC) $(CFLAGS) -o lanceur_memoire lanceur_memoire.c
 
 clean:
-	rm -f exemple exemple.exe lanceur_memoire
+	rm -f main main.exe exemple exemple.exe lanceur_memoire

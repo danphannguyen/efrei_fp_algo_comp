@@ -136,6 +136,24 @@ void *allouer(size_t nombre, size_t taille);
  */
 int valider_parametre_N(const char *texte);
 
+/* ------------------------------------------------------------------ */
+/* 6. Paramètres globaux                                              */
+/* ------------------------------------------------------------------ */
 
+/*
+ * Paramètres de la ligne de commande, partagés par tous les fichiers
+ * qui incluent commun.h. Ils sont définis dans commun.c et remplis
+ * par main.c au démarrage.
+ *   - n         : taille du problème (N), >= 1 ;
+ *   - mode_tout : 1 si l'option "tout" a été donnée, 0 sinon.
+ */
+extern int n;
+extern int mode_tout;
+
+typedef struct {
+    int* colonnes_camera;
+    int camera_compteur;
+    struct ListNode *next;
+} Solution;
 
 #endif
