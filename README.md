@@ -6,7 +6,9 @@ Depuis la racine du dossier `efrei_fp_algo_comp/` :
 
 ```sh
 # Compiler le programme principal
-gcc -std=c11 -O2 -Wall -Wextra -o c/main c/main.c c/commun.c
+gcc -std=c11 -O2 -Wall -Wextra -o c/main c/main.c c/E1.c c/commun.c
+
+make -C c main
 
 # Compiler le lanceur de mesure mémoire (macOS / Linux / WSL)
 gcc -std=c11 -O2 -Wall -Wextra -o c/lanceur_memoire c/lanceur_memoire.c

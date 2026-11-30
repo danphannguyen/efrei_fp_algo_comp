@@ -53,3 +53,8 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# Project compiled binaries
+c/main
+c/exemple
+c/lanceur_memoire
