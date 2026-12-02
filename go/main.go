@@ -25,6 +25,9 @@ func main() {
 	case "E1":
 		initialiserE1()
 		placerE1(0)
+	case "E2":
+		initialiserE2()
+		placerE2(0)
 	case "E3":
 		if modeTout {
 			erreur("l'option \"tout\" n'est pas disponible avec E3 (min-conflits)")
