@@ -6,6 +6,7 @@
 #include "commun.h"
 #include "E1.h"
 #include "E2.h"
+#include "E3.h"
 
 int main(int argument_compteur, char *argument_valeur[])
 {
@@ -29,6 +30,13 @@ int main(int argument_compteur, char *argument_valeur[])
         initialiser_e2();
         placer_e2(0);
         liberer_e2();
+    } else if (strcmp(argument_valeur[1], "E3") == 0) {
+        if (mode_tout) {
+            erreur("l'option \"tout\" n'est pas disponible avec E3 (min-conflits)");
+        }
+        initialiser_e3();
+        placer_e3();
+        liberer_e3();
     } else {
         erreur("algorithme inconnu : '%s'", argument_valeur[1]);
     }
