@@ -28,6 +28,12 @@ func main() {
 	case "E2":
 		initialiserE2()
 		placerE2(0)
+	case "E3":
+		if modeTout {
+			erreur("l'option \"tout\" n'est pas disponible avec E3 (min-conflits)")
+		}
+		initialiserE3()
+		placerE3()
 	default:
 		erreur("algorithme inconnu : '%s'", os.Args[1])
 	}
