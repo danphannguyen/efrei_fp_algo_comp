@@ -23,6 +23,9 @@ int main(int argument_compteur, char *argument_valeur[])
         mode_tout = 1;
     }
 
+    /* Chronomètre : uniquement l'algorithme (pas la lecture des arguments ni l'affichage). */
+    double debut = chrono_ms();
+
     if (strcmp(argument_valeur[1], "E1") == 0) {
         initialiser_e1();
         placer_e1(0);
@@ -41,6 +44,8 @@ int main(int argument_compteur, char *argument_valeur[])
         erreur("algorithme inconnu : '%s'", argument_valeur[1]);
     }
 
+    double duree_ms = chrono_ms() - debut;
+
     if (mode_tout) {
         printf("SOLUTIONS %d\n", solution_compteur);
     } else if (solution_compteur > 0) {
@@ -52,6 +57,7 @@ int main(int argument_compteur, char *argument_valeur[])
         printf("AUCUNE_SOLUTION\n");
     }
     printf("NOEUDS %d\n", camera_compteur);
+    afficher_temps("TEMPS_MS", duree_ms);
 
     free(colonnes_camera);
     return 0;

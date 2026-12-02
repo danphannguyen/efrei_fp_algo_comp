@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"strconv"
+	"time"
 )
 
 func main() {
@@ -20,6 +21,9 @@ func main() {
 		}
 		modeTout = true
 	}
+
+	// Chronomètre : uniquement l'algorithme (pas la lecture des arguments ni l'affichage).
+	debut := time.Now()
 
 	switch os.Args[1] {
 	case "E1":
@@ -38,6 +42,8 @@ func main() {
 		erreur("algorithme inconnu : '%s'", os.Args[1])
 	}
 
+	duree := time.Since(debut)
+
 	sortie := bufio.NewWriter(os.Stdout)
 	if modeTout {
 		fmt.Fprintf(sortie, "SOLUTIONS %d\n", solutionCompteur)
@@ -53,4 +59,5 @@ func main() {
 	}
 	fmt.Fprintf(sortie, "NOEUDS %d\n", cameraCompteur)
 	sortie.Flush()
+	afficherTemps("TEMPS_MS", duree)
 }

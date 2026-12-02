@@ -1,0 +1,71 @@
+# Cas de test pour scripts/comparer.py (sujet D : pas de fichier d'entrée).
+# Un cas par ligne : <algorithme> <N> [tout]
+#
+# Lancement (depuis le dossier principal du projet) :
+#   python3 scripts/comparer.py --cmd1 c/main --cmd2 go/main --cas tests/cas_tests.txt
+#
+# E3 (min-conflits) n'est pas dans ce fichier pour N >= 2 : C et Go n'ont pas le même
+# générateur de hasard, leurs placements diffèrent. E3 est contrôlé par
+# scripts/verifier.py avec tests/cas_tests_e3.txt.
+
+# Cas normaux : un placement
+E1 4
+E2 4
+E1 8
+E2 8
+E1 12
+E2 12
+E1 16
+E2 16
+E1 20
+E2 20
+
+# Cas normaux : tous les placements
+E1 4 tout
+E2 4 tout
+E1 6 tout
+E2 6 tout
+E1 8 tout
+E2 8 tout
+E1 10 tout
+E2 10 tout
+
+# Cas limites : N = 1, 2, 3
+E1 1
+E2 1
+E3 1
+E1 1 tout
+E2 1 tout
+E1 2
+E2 2
+E1 2 tout
+E2 2 tout
+E1 3
+E2 3
+E1 3 tout
+E2 3 tout
+
+# Entrées invalides : les deux versions s'arrêtent avec le code 1
+# N vaut 0 ou un nombre négatif
+E1 0
+E2 0
+E3 0
+E1 -5
+E2 -1
+# N n'est pas un nombre entier
+E1 abc
+E2 8.5
+E1 8abc
+E1 ""
+E2 99999999999
+# l'option n'est pas "tout"
+E1 8 toto
+E2 8 TOUT
+# E3 n'accepte pas l'option "tout"
+E3 8 tout
+# algorithme inconnu ou mal écrit
+E4 8
+e1 8
+# nombre d'arguments incorrect
+E1
+E1 8 tout tout

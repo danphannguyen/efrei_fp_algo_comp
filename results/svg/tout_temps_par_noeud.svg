@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" role="img" aria-label="temps par noeud (ns) en fonction de N" style="background:#ffffff">
+<circle cx="75" cy="14" r="5" fill="var(--serie-1, #257de0)"/>
+<text x="85" y="18" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">Go E1</text>
+<circle cx="142.5" cy="14" r="5" fill="var(--serie-2, #f47230)"/>
+<text x="152.5" y="18" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">Go E2</text>
+<line x1="70" x2="780" y1="353.3" y2="353.3" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="357.3" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">20</text>
+<line x1="70" x2="780" y1="198.7" y2="198.7" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="202.7" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">50</text>
+<line x1="70" x2="780" y1="81.7" y2="81.7" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="85.7" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">100</text>
+<text x="96.3" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">8</text>
+<text x="205.9" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">9</text>
+<text x="315.4" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">10</text>
+<text x="425.0" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">11</text>
+<text x="534.6" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">12</text>
+<text x="644.1" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">13</text>
+<text x="753.7" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">14</text>
+<line x1="70" x2="780" y1="354" y2="354" stroke="var(--axe, #b3b3b3)" stroke-width="1"/>
+<text x="425.0" y="394" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">N</text>
+<text x="16" y="197.0" text-anchor="middle" transform="rotate(-90 16 197.0)" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">temps par noeud (ns)</text>
+<polyline points="96.3,168.4 205.9,158.6 315.4,148.2 425.0,135.5 534.6,127.5 644.1,116.7 753.7,108.4" fill="none" stroke="var(--serie-1, #257de0)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="96.3" cy="168.4" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="205.9" cy="158.6" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="315.4" cy="148.2" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="425.0" cy="135.5" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="534.6" cy="127.5" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="644.1" cy="116.7" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="753.7" cy="108.4" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<polyline points="205.9,270.0 315.4,285.6 425.0,274.5 534.6,263.0 644.1,256.9 753.7,249.5" fill="none" stroke="var(--serie-2, #f47230)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="205.9" cy="270.0" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="315.4" cy="285.6" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="425.0" cy="274.5" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="534.6" cy="263.0" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="644.1" cy="256.9" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="753.7" cy="249.5" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle class="cible" cx="96.3" cy="168.4" r="12" fill="transparent" data-info="&lt;b&gt;Go E1&lt;/b&gt; · N = 8&lt;br&gt;59.8 ns / noeud&lt;br&gt;2056 noeuds"/>
+<circle class="cible" cx="205.9" cy="158.6" r="12" fill="transparent" data-info="&lt;b&gt;Go E1&lt;/b&gt; · N = 9&lt;br&gt;63.4 ns / noeud&lt;br&gt;8393 noeuds"/>
+<circle class="cible" cx="315.4" cy="148.2" r="12" fill="transparent" data-info="&lt;b&gt;Go E1&lt;/b&gt; · N = 10&lt;br&gt;67.4 ns / noeud&lt;br&gt;35538 noeuds"/>
+<circle class="cible" cx="425.0" cy="135.5" r="12" fill="transparent" data-info="&lt;b&gt;Go E1&lt;/b&gt; · N = 11&lt;br&gt;72.7 ns / noeud&lt;br&gt;166925 noeuds"/>
+<circle class="cible" cx="534.6" cy="127.5" r="12" fill="transparent" data-info="&lt;b&gt;Go E1&lt;/b&gt; · N = 12&lt;br&gt;76.2 ns / noeud&lt;br&gt;856188 noeuds"/>
+<circle class="cible" cx="644.1" cy="116.7" r="12" fill="transparent" data-info="&lt;b&gt;Go E1&lt;/b&gt; · N = 13&lt;br&gt;81.3 ns / noeud&lt;br&gt;4674889 noeuds"/>
+<circle class="cible" cx="753.7" cy="108.4" r="12" fill="transparent" data-info="&lt;b&gt;Go E1&lt;/b&gt; · N = 14&lt;br&gt;85.3 ns / noeud&lt;br&gt;27358552 noeuds"/>
+<circle class="cible" cx="205.9" cy="270.0" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 9&lt;br&gt;32.8 ns / noeud&lt;br&gt;8393 noeuds"/>
+<circle class="cible" cx="315.4" cy="285.6" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 10&lt;br&gt;29.9 ns / noeud&lt;br&gt;35538 noeuds"/>
+<circle class="cible" cx="425.0" cy="274.5" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 11&lt;br&gt;31.9 ns / noeud&lt;br&gt;166925 noeuds"/>
+<circle class="cible" cx="534.6" cy="263.0" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 12&lt;br&gt;34.2 ns / noeud&lt;br&gt;856188 noeuds"/>
+<circle class="cible" cx="644.1" cy="256.9" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 13&lt;br&gt;35.4 ns / noeud&lt;br&gt;4674889 noeuds"/>
+<circle class="cible" cx="753.7" cy="249.5" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 14&lt;br&gt;37.0 ns / noeud&lt;br&gt;27358552 noeuds"/>
+</svg>

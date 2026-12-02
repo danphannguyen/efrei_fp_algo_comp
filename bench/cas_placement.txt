@@ -1,0 +1,20 @@
+# Mesures : chercher un seul placement (tailles imposées par le sujet D).
+# Questions du rapport : jusqu'à quelle taille trouve-t-on un placement en moins
+# d'une seconde ? Le gain de E2 vient-il de moins de noeuds ou de noeuds plus rapides ?
+#
+#   python3 scripts/mesurer.py --cmd c/main  --langage C  --cas bench/cas_placement.txt --sortie results/mesures.csv
+#   python3 scripts/mesurer.py --cmd go/main --langage Go --cas bench/cas_placement.txt --sortie results/mesures.csv
+E1 8
+E2 8
+E1 12
+E2 12
+E1 16
+E2 16
+E1 20
+E2 20
+E1 24
+E2 24
+E1 28
+E2 28
+E1 32
+E2 32
