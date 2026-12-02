@@ -25,6 +25,9 @@ func main() {
 	case "E1":
 		initialiserE1()
 		placerE1(0)
+	case "E2":
+		initialiserE2()
+		placerE2(0)
 	default:
 		erreur("algorithme inconnu : '%s'", os.Args[1])
 	}
