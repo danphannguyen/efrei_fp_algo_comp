@@ -58,3 +58,4 @@ dkms.conf
 c/main
 c/exemple
 c/lanceur_memoire
+go/main
