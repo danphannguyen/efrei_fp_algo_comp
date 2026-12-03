@@ -1,0 +1,23 @@
+# Cas de test pour E3 (min-conflits), contrôlés par scripts/verifier.py.
+# Un cas par ligne : <algorithme> <N>
+#
+# Lancement (depuis le dossier principal du projet) :
+#   python3 scripts/verifier.py --cmd c/main --cmd go/main --cas tests/cas_tests_e3.txt
+#
+# Les entrées invalides de E3 (N = 0, option "tout") sont dans tests/cas_tests.txt.
+
+# Cas normaux
+E3 8
+E3 12
+E3 16
+E3 20
+E3 32
+E3 100
+E3 1000
+E3 10000
+
+# Cas limites : N = 1, 2, 3 (aucun placement pour 2 et 3)
+E3 1
+E3 2
+E3 3
+E3 4

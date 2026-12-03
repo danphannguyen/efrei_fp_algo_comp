@@ -59,3 +59,8 @@ c/main
 c/exemple
 c/lanceur_memoire
 go/main
+.DS_Store
+
+# Python bytecode
+__pycache__/
+*.py[cod]

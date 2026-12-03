@@ -1,0 +1,15 @@
+langage,n,statut,noeuds,duree_algo_ms,source_temps,duree_totale_mediane_ms,demarrage_ms,us_par_noeud,repetitions
+C,500,OK,385,0.187,duree_totale - demarrage,2.270,2.082,0.487,5
+C,1000,OK,718,0.584,duree_totale - demarrage,2.666,2.082,0.813,5
+C,2000,OK,1307,2.018,duree_totale - demarrage,4.100,2.082,1.544,5
+C,5000,OK,3248,11.170,duree_totale - demarrage,13.252,2.082,3.439,5
+C,10000,OK,6200,40.924,duree_totale - demarrage,43.006,2.082,6.601,5
+C,20000,OK,12388,153.119,duree_totale - demarrage,155.201,2.082,12.360,5
+C,40000,OK,24520,603.962,duree_totale - demarrage,606.044,2.082,24.631,5
+Go,500,OK,417,0.398,TEMPS_MS,3.033,3.242,0.954,5
+Go,1000,OK,738,1.278,TEMPS_MS,4.067,3.242,1.732,5
+Go,2000,OK,1384,4.588,TEMPS_MS,7.414,3.242,3.315,5
+Go,5000,OK,3116,23.944,TEMPS_MS,26.946,3.242,7.684,5
+Go,10000,OK,6222,93.831,TEMPS_MS,96.902,3.242,15.081,5
+Go,20000,OK,12264,365.648,TEMPS_MS,369.301,3.242,29.815,5
+Go,40000,OK,24445,1446.155,TEMPS_MS,1450.391,3.242,59.160,5

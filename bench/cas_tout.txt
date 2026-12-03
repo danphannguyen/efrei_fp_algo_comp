@@ -1,0 +1,27 @@
+# Mesures : compter tous les placements, N de 4 à 14 (imposé par le sujet D).
+# Question du rapport : comment évolue le nombre de noeuds quand N augmente ?
+#
+#   python3 scripts/mesurer.py --cmd c/main  --langage C  --cas bench/cas_tout.txt --sortie results/mesures.csv
+#   python3 scripts/mesurer.py --cmd go/main --langage Go --cas bench/cas_tout.txt --sortie results/mesures.csv
+E1 4 tout
+E2 4 tout
+E1 5 tout
+E2 5 tout
+E1 6 tout
+E2 6 tout
+E1 7 tout
+E2 7 tout
+E1 8 tout
+E2 8 tout
+E1 9 tout
+E2 9 tout
+E1 10 tout
+E2 10 tout
+E1 11 tout
+E2 11 tout
+E1 12 tout
+E2 12 tout
+E1 13 tout
+E2 13 tout
+E1 14 tout
+E2 14 tout

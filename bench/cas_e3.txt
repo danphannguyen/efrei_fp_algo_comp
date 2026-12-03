@@ -1,0 +1,22 @@
+# Mesures : E3 (min-conflits).
+# N = 100, 1000 et 10000 sont imposés par le sujet D ; 8 à 32 permettent de comparer
+# avec E1 et E2 sur les mêmes tailles.
+#
+# "E3 1" ne fait aucun calcul (0 noeud) : il sert de programme vide pour mesurer
+# la mémoire de base de chaque langage (demandé par le protocole de mesure).
+#
+#   python3 scripts/mesurer.py --cmd c/main  --langage C  --cas bench/cas_e3.txt --sortie results/mesures.csv
+#   python3 scripts/mesurer.py --cmd go/main --langage Go --cas bench/cas_e3.txt --sortie results/mesures.csv
+#
+# La comparaison C / Go noeud par noeud se fait avec scripts/mesurer_e3.py.
+E3 1
+E3 8
+E3 12
+E3 16
+E3 20
+E3 24
+E3 28
+E3 32
+E3 100
+E3 1000
+E3 10000

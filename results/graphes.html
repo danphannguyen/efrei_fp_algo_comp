@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N reines : mesures du socle et de E3</title>
+<style>
+:root { color-scheme: light; --surface: #ffffff; --texte: #191919; --texte-2: #666666;
+  --grille: #e6e6e6; --axe: #b3b3b3; --serie-1: #257de0;--serie-2: #f47230;--serie-3: #00b894;--serie-4: #f2a600; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark; --surface: #191919; --texte: #efefef;
+    --texte-2: #9c9c9c; --grille: #2e2e2e; --axe: #555555; --serie-1: #338ced;--serie-2: #e76624;--serie-3: #00a888;--serie-4: #d28e05; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --surface: #191919; --texte: #efefef;
+  --texte-2: #9c9c9c; --grille: #2e2e2e; --axe: #555555; --serie-1: #338ced;--serie-2: #e76624;--serie-3: #00a888;--serie-4: #d28e05; }
+body { margin: 0; background: var(--surface); color: var(--texte);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 900px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+h2 { font-size: 16px; margin: 36px 0 4px; }
+p.note { color: var(--texte-2); margin: 0 0 12px; }
+.cible { cursor: pointer; }
+#bulle { position: fixed; pointer-events: none; display: none; padding: 6px 8px; border-radius: 6px;
+  background: var(--surface); color: var(--texte); border: 1px solid var(--axe);
+  box-shadow: 0 2px 8px rgba(0,0,0,.15); font-size: 12px; white-space: nowrap; }
+.table-bloc { overflow-x: auto; }
+table { border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 13px; }
+th, td { padding: 4px 10px; text-align: right; border-bottom: 1px solid var(--grille); white-space: nowrap; }
+th { color: var(--texte-2); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+<h1>N reines : mesures du socle et de E3</h1>
+<p class="note">Langages : Go. Source : results/mesures.csv. Généré le 2026-12-03 09:08.</p>
+<h2>Un placement : nombre de noeuds</h2>
+<p class="note">Échelle logarithmique en ordonnée. E1 et E2 posent exactement les mêmes caméras : une seule courbe.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" role="img" aria-label="NOEUDS en fonction de N" style="width:100%;height:auto;display:block;overflow:visible">
+<circle cx="75" cy="14" r="5" fill="var(--serie-1, #257de0)"/>
+<text x="85" y="18" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">E1 et E2</text>
+<line x1="70" x2="780" y1="347.8" y2="347.8" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="351.8" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">100</text>
+<line x1="70" x2="780" y1="332.7" y2="332.7" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="336.7" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">200</text>
+<line x1="70" x2="780" y1="312.6" y2="312.6" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="316.6" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">500</text>
+<line x1="70" x2="780" y1="297.5" y2="297.5" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="301.5" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">1k</text>
+<line x1="70" x2="780" y1="282.4" y2="282.4" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="286.4" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">2k</text>
+<line x1="70" x2="780" y1="262.3" y2="262.3" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="266.3" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">5k</text>
+<line x1="70" x2="780" y1="247.2" y2="247.2" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="251.2" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">10k</text>
+<line x1="70" x2="780" y1="232.0" y2="232.0" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="236.0" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">20k</text>
+<line x1="70" x2="780" y1="212.0" y2="212.0" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="216.0" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">50k</text>
+<line x1="70" x2="780" y1="196.9" y2="196.9" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="200.9" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">100k</text>
+<line x1="70" x2="780" y1="181.7" y2="181.7" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="185.7" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">200k</text>
+<line x1="70" x2="780" y1="161.7" y2="161.7" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="165.7" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">500k</text>
+<line x1="70" x2="780" y1="146.6" y2="146.6" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="150.6" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">1M</text>
+<line x1="70" x2="780" y1="131.4" y2="131.4" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="135.4" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">2M</text>
+<line x1="70" x2="780" y1="111.4" y2="111.4" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="115.4" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">5M</text>
+<line x1="70" x2="780" y1="96.3" y2="96.3" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="100.3" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">10M</text>
+<line x1="70" x2="780" y1="81.1" y2="81.1" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="85.1" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">20M</text>
+<line x1="70" x2="780" y1="61.1" y2="61.1" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="65.1" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">50M</text>
+<line x1="70" x2="780" y1="45.9" y2="45.9" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="49.9" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">100M</text>
+<text x="96.3" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">8</text>
+<text x="205.9" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">12</text>
+<text x="315.4" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">16</text>
+<text x="425.0" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">20</text>
+<text x="534.6" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">24</text>
+<text x="644.1" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">28</text>
+<text x="753.7" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">32</text>
+<line x1="70" x2="780" y1="354" y2="354" stroke="var(--axe, #b3b3b3)" stroke-width="1"/>
+<text x="425.0" y="394" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">N</text>
+<text x="16" y="197.0" text-anchor="middle" transform="rotate(-90 16 197.0)" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">NOEUDS</text>
+<polyline points="96.3,345.1 205.9,326.8 315.4,247.1 425.0,181.8 534.6,166.0 644.1,122.5 753.7,48.9" fill="none" stroke="var(--serie-1, #257de0)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="96.3" cy="345.1" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="205.9" cy="326.8" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="315.4" cy="247.1" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="425.0" cy="181.8" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="534.6" cy="166.0" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="644.1" cy="122.5" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="753.7" cy="48.9" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle class="cible" cx="96.3" cy="345.1" r="12" fill="transparent" data-info="&lt;b&gt;E1 et E2&lt;/b&gt; · N = 8&lt;br&gt;113 noeuds"/>
+<circle class="cible" cx="205.9" cy="326.8" r="12" fill="transparent" data-info="&lt;b&gt;E1 et E2&lt;/b&gt; · N = 12&lt;br&gt;261 noeuds"/>
+<circle class="cible" cx="315.4" cy="247.1" r="12" fill="transparent" data-info="&lt;b&gt;E1 et E2&lt;/b&gt; · N = 16&lt;br&gt;10052 noeuds"/>
+<circle class="cible" cx="425.0" cy="181.8" r="12" fill="transparent" data-info="&lt;b&gt;E1 et E2&lt;/b&gt; · N = 20&lt;br&gt;199635 noeuds"/>
+<circle class="cible" cx="534.6" cy="166.0" r="12" fill="transparent" data-info="&lt;b&gt;E1 et E2&lt;/b&gt; · N = 24&lt;br&gt;411608 noeuds"/>
+<circle class="cible" cx="644.1" cy="122.5" r="12" fill="transparent" data-info="&lt;b&gt;E1 et E2&lt;/b&gt; · N = 28&lt;br&gt;3006298 noeuds"/>
+<circle class="cible" cx="753.7" cy="48.9" r="12" fill="transparent" data-info="&lt;b&gt;E1 et E2&lt;/b&gt; · N = 32&lt;br&gt;87491425 noeuds"/>
+</svg>
+<h2>Un placement : temps de calcul</h2>
+<p class="note">Échelle logarithmique. Pointillés : la limite d&#x27;une seconde fixée par le client.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" role="img" aria-label="temps de l&#x27;algorithme (ms) en fonction de N" style="width:100%;height:auto;display:block;overflow:visible">
+<circle cx="75" cy="14" r="5" fill="var(--serie-1, #257de0)"/>
+<text x="85" y="18" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">Go E1</text>
+<circle cx="142.5" cy="14" r="5" fill="var(--serie-2, #f47230)"/>
+<text x="152.5" y="18" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">Go E2</text>
+<line x1="70" x2="780" y1="349.5" y2="349.5" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="353.5" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">0.005</text>
+<line x1="70" x2="780" y1="335.7" y2="335.7" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="339.7" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">0.01</text>
+<line x1="70" x2="780" y1="321.8" y2="321.8" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="325.8" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">0.02</text>
+<line x1="70" x2="780" y1="303.5" y2="303.5" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="307.5" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">0.05</text>
+<line x1="70" x2="780" y1="289.7" y2="289.7" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="293.7" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">0.1</text>
+<line x1="70" x2="780" y1="275.8" y2="275.8" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="279.8" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">0.2</text>
+<line x1="70" x2="780" y1="257.5" y2="257.5" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="261.5" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">0.5</text>
+<line x1="70" x2="780" y1="243.6" y2="243.6" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="247.6" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">1</text>
+<line x1="70" x2="780" y1="229.8" y2="229.8" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="233.8" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">2</text>
+<line x1="70" x2="780" y1="211.5" y2="211.5" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="215.5" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">5</text>
+<line x1="70" x2="780" y1="197.6" y2="197.6" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="201.6" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">10</text>
+<line x1="70" x2="780" y1="183.8" y2="183.8" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="187.8" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">20</text>
+<line x1="70" x2="780" y1="165.4" y2="165.4" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="169.4" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">50</text>
+<line x1="70" x2="780" y1="151.6" y2="151.6" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="155.6" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">100</text>
+<line x1="70" x2="780" y1="137.7" y2="137.7" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="141.7" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">200</text>
+<line x1="70" x2="780" y1="119.4" y2="119.4" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="123.4" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">500</text>
+<line x1="70" x2="780" y1="105.6" y2="105.6" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="109.6" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">1k</text>
+<line x1="70" x2="780" y1="91.7" y2="91.7" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="95.7" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">2k</text>
+<line x1="70" x2="780" y1="73.4" y2="73.4" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="77.4" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">5k</text>
+<line x1="70" x2="780" y1="59.5" y2="59.5" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="63.5" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">10k</text>
+<line x1="70" x2="780" y1="45.7" y2="45.7" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="49.7" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">20k</text>
+<text x="96.3" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">8</text>
+<text x="205.9" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">12</text>
+<text x="315.4" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">16</text>
+<text x="425.0" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">20</text>
+<text x="534.6" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">24</text>
+<text x="644.1" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">28</text>
+<text x="753.7" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">32</text>
+<line x1="70" x2="780" y1="354" y2="354" stroke="var(--axe, #b3b3b3)" stroke-width="1"/>
+<text x="425.0" y="394" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">N</text>
+<text x="16" y="197.0" text-anchor="middle" transform="rotate(-90 16 197.0)" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">temps de l&#x27;algorithme (ms)</text>
+<line x1="70" x2="780" y1="105.6" y2="105.6" stroke="var(--texte-2, #666666)" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="786" y="109.6" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">1 s</text>
+<polyline points="96.3,340.1 205.9,321.8 315.4,245.0 425.0,182.3 534.6,163.7 644.1,119.8 753.7,48.1" fill="none" stroke="var(--serie-1, #257de0)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="96.3" cy="340.1" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="205.9" cy="321.8" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="315.4" cy="245.0" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="425.0" cy="182.3" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="534.6" cy="163.7" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="644.1" cy="119.8" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="753.7" cy="48.1" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<polyline points="96.3,345.9 205.9,330.4 315.4,257.4 425.0,197.4 534.6,183.0 644.1,143.4 753.7,74.6" fill="none" stroke="var(--serie-2, #f47230)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="96.3" cy="345.9" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="205.9" cy="330.4" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="315.4" cy="257.4" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="425.0" cy="197.4" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="534.6" cy="183.0" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="644.1" cy="143.4" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="753.7" cy="74.6" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle class="cible" cx="96.3" cy="340.1" r="12" fill="transparent" data-info="&lt;b&gt;Go E1&lt;/b&gt; · N = 8&lt;br&gt;0.008 ms&lt;br&gt;113 noeuds"/>
+<circle class="cible" cx="205.9" cy="321.8" r="12" fill="transparent" data-info="&lt;b&gt;Go E1&lt;/b&gt; · N = 12&lt;br&gt;0.020 ms&lt;br&gt;261 noeuds"/>
+<circle class="cible" cx="315.4" cy="245.0" r="12" fill="transparent" data-info="&lt;b&gt;Go E1&lt;/b&gt; · N = 16&lt;br&gt;0.934 ms&lt;br&gt;10052 noeuds"/>
+<circle class="cible" cx="425.0" cy="182.3" r="12" fill="transparent" data-info="&lt;b&gt;Go E1&lt;/b&gt; · N = 20&lt;br&gt;21.520 ms&lt;br&gt;199635 noeuds"/>
+<circle class="cible" cx="534.6" cy="163.7" r="12" fill="transparent" data-info="&lt;b&gt;Go E1&lt;/b&gt; · N = 24&lt;br&gt;54.481 ms&lt;br&gt;411608 noeuds"/>
+<circle class="cible" cx="644.1" cy="119.8" r="12" fill="transparent" data-info="&lt;b&gt;Go E1&lt;/b&gt; · N = 28&lt;br&gt;489.892 ms&lt;br&gt;3006298 noeuds"/>
+<circle class="cible" cx="753.7" cy="48.1" r="12" fill="transparent" data-info="&lt;b&gt;Go E1&lt;/b&gt; · N = 32&lt;br&gt;17712.568 ms&lt;br&gt;87491425 noeuds"/>
+<circle class="cible" cx="96.3" cy="345.9" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 8&lt;br&gt;0.006 ms&lt;br&gt;113 noeuds"/>
+<circle class="cible" cx="205.9" cy="330.4" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 12&lt;br&gt;0.013 ms&lt;br&gt;261 noeuds"/>
+<circle class="cible" cx="315.4" cy="257.4" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 16&lt;br&gt;0.502 ms&lt;br&gt;10052 noeuds"/>
+<circle class="cible" cx="425.0" cy="197.4" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 20&lt;br&gt;10.085 ms&lt;br&gt;199635 noeuds"/>
+<circle class="cible" cx="534.6" cy="183.0" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 24&lt;br&gt;20.794 ms&lt;br&gt;411608 noeuds"/>
+<circle class="cible" cx="644.1" cy="143.4" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 28&lt;br&gt;150.947 ms&lt;br&gt;3006298 noeuds"/>
+<circle class="cible" cx="753.7" cy="74.6" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 32&lt;br&gt;4696.138 ms&lt;br&gt;87491425 noeuds"/>
+</svg>
+<h2>Tous les placements : nombre de noeuds</h2>
+<p class="note">Échelle logarithmique en ordonnée. E1 et E2 posent exactement les mêmes caméras : une seule courbe.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" role="img" aria-label="NOEUDS en fonction de N" style="width:100%;height:auto;display:block;overflow:visible">
+<circle cx="75" cy="14" r="5" fill="var(--serie-1, #257de0)"/>
+<text x="85" y="18" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">E1 et E2</text>
+<line x1="70" x2="780" y1="341.0" y2="341.0" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="345.0" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">20</text>
+<line x1="70" x2="780" y1="322.0" y2="322.0" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="326.0" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">50</text>
+<line x1="70" x2="780" y1="307.7" y2="307.7" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="311.7" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">100</text>
+<line x1="70" x2="780" y1="293.3" y2="293.3" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="297.3" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">200</text>
+<line x1="70" x2="780" y1="274.3" y2="274.3" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="278.3" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">500</text>
+<line x1="70" x2="780" y1="260.0" y2="260.0" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="264.0" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">1k</text>
+<line x1="70" x2="780" y1="245.6" y2="245.6" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="249.6" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">2k</text>
+<line x1="70" x2="780" y1="226.6" y2="226.6" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="230.6" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">5k</text>
+<line x1="70" x2="780" y1="212.3" y2="212.3" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="216.3" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">10k</text>
+<line x1="70" x2="780" y1="197.9" y2="197.9" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="201.9" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">20k</text>
+<line x1="70" x2="780" y1="179.0" y2="179.0" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="183.0" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">50k</text>
+<line x1="70" x2="780" y1="164.6" y2="164.6" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="168.6" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">100k</text>
+<line x1="70" x2="780" y1="150.3" y2="150.3" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="154.3" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">200k</text>
+<line x1="70" x2="780" y1="131.3" y2="131.3" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="135.3" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">500k</text>
+<line x1="70" x2="780" y1="116.9" y2="116.9" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="120.9" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">1M</text>
+<line x1="70" x2="780" y1="102.6" y2="102.6" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="106.6" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">2M</text>
+<line x1="70" x2="780" y1="83.6" y2="83.6" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="87.6" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">5M</text>
+<line x1="70" x2="780" y1="69.2" y2="69.2" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="73.2" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">10M</text>
+<line x1="70" x2="780" y1="54.9" y2="54.9" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="58.9" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">20M</text>
+<text x="96.3" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">4</text>
+<text x="162.0" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">5</text>
+<text x="227.8" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">6</text>
+<text x="293.5" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">7</text>
+<text x="359.3" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">8</text>
+<text x="425.0" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">9</text>
+<text x="490.7" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">10</text>
+<text x="556.5" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">11</text>
+<text x="622.2" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">12</text>
+<text x="688.0" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">13</text>
+<text x="753.7" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">14</text>
+<line x1="70" x2="780" y1="354" y2="354" stroke="var(--axe, #b3b3b3)" stroke-width="1"/>
+<text x="425.0" y="394" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">N</text>
+<text x="16" y="197.0" text-anchor="middle" transform="rotate(-90 16 197.0)" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">NOEUDS</text>
+<polyline points="96.3,345.6 162.0,320.8 227.8,299.0 293.5,272.3 359.3,245.0 425.0,215.9 490.7,186.0 556.5,154.0 622.2,120.1 688.0,85.0 753.7,48.4" fill="none" stroke="var(--serie-1, #257de0)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="96.3" cy="345.6" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="162.0" cy="320.8" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="227.8" cy="299.0" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="293.5" cy="272.3" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="359.3" cy="245.0" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="425.0" cy="215.9" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="490.7" cy="186.0" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="556.5" cy="154.0" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="622.2" cy="120.1" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="688.0" cy="85.0" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="753.7" cy="48.4" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle class="cible" cx="96.3" cy="345.6" r="12" fill="transparent" data-info="&lt;b&gt;E1 et E2&lt;/b&gt; · N = 4&lt;br&gt;16 noeuds"/>
+<circle class="cible" cx="162.0" cy="320.8" r="12" fill="transparent" data-info="&lt;b&gt;E1 et E2&lt;/b&gt; · N = 5&lt;br&gt;53 noeuds"/>
+<circle class="cible" cx="227.8" cy="299.0" r="12" fill="transparent" data-info="&lt;b&gt;E1 et E2&lt;/b&gt; · N = 6&lt;br&gt;152 noeuds"/>
+<circle class="cible" cx="293.5" cy="272.3" r="12" fill="transparent" data-info="&lt;b&gt;E1 et E2&lt;/b&gt; · N = 7&lt;br&gt;551 noeuds"/>
+<circle class="cible" cx="359.3" cy="245.0" r="12" fill="transparent" data-info="&lt;b&gt;E1 et E2&lt;/b&gt; · N = 8&lt;br&gt;2056 noeuds"/>
+<circle class="cible" cx="425.0" cy="215.9" r="12" fill="transparent" data-info="&lt;b&gt;E1 et E2&lt;/b&gt; · N = 9&lt;br&gt;8393 noeuds"/>
+<circle class="cible" cx="490.7" cy="186.0" r="12" fill="transparent" data-info="&lt;b&gt;E1 et E2&lt;/b&gt; · N = 10&lt;br&gt;35538 noeuds"/>
+<circle class="cible" cx="556.5" cy="154.0" r="12" fill="transparent" data-info="&lt;b&gt;E1 et E2&lt;/b&gt; · N = 11&lt;br&gt;166925 noeuds"/>
+<circle class="cible" cx="622.2" cy="120.1" r="12" fill="transparent" data-info="&lt;b&gt;E1 et E2&lt;/b&gt; · N = 12&lt;br&gt;856188 noeuds"/>
+<circle class="cible" cx="688.0" cy="85.0" r="12" fill="transparent" data-info="&lt;b&gt;E1 et E2&lt;/b&gt; · N = 13&lt;br&gt;4674889 noeuds"/>
+<circle class="cible" cx="753.7" cy="48.4" r="12" fill="transparent" data-info="&lt;b&gt;E1 et E2&lt;/b&gt; · N = 14&lt;br&gt;27358552 noeuds"/>
+</svg>
+<h2>Tous les placements : temps de calcul</h2>
+<p class="note">Échelle logarithmique.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" role="img" aria-label="temps de l&#x27;algorithme (ms) en fonction de N" style="width:100%;height:auto;display:block;overflow:visible">
+<circle cx="75" cy="14" r="5" fill="var(--serie-1, #257de0)"/>
+<text x="85" y="18" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">Go E1</text>
+<circle cx="142.5" cy="14" r="5" fill="var(--serie-2, #f47230)"/>
+<text x="152.5" y="18" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">Go E2</text>
+<line x1="70" x2="780" y1="345.4" y2="345.4" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="349.4" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">0.002</text>
+<line x1="70" x2="780" y1="325.9" y2="325.9" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="329.9" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">0.005</text>
+<line x1="70" x2="780" y1="311.2" y2="311.2" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="315.2" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">0.01</text>
+<line x1="70" x2="780" y1="296.5" y2="296.5" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="300.5" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">0.02</text>
+<line x1="70" x2="780" y1="277.0" y2="277.0" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="281.0" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">0.05</text>
+<line x1="70" x2="780" y1="262.3" y2="262.3" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="266.3" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">0.1</text>
+<line x1="70" x2="780" y1="247.6" y2="247.6" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="251.6" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">0.2</text>
+<line x1="70" x2="780" y1="228.1" y2="228.1" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="232.1" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">0.5</text>
+<line x1="70" x2="780" y1="213.4" y2="213.4" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="217.4" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">1</text>
+<line x1="70" x2="780" y1="198.6" y2="198.6" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="202.6" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">2</text>
+<line x1="70" x2="780" y1="179.2" y2="179.2" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="183.2" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">5</text>
+<line x1="70" x2="780" y1="164.5" y2="164.5" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="168.5" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">10</text>
+<line x1="70" x2="780" y1="149.7" y2="149.7" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="153.7" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">20</text>
+<line x1="70" x2="780" y1="130.3" y2="130.3" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="134.3" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">50</text>
+<line x1="70" x2="780" y1="115.5" y2="115.5" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="119.5" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">100</text>
+<line x1="70" x2="780" y1="100.8" y2="100.8" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="104.8" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">200</text>
+<line x1="70" x2="780" y1="81.4" y2="81.4" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="85.4" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">500</text>
+<line x1="70" x2="780" y1="66.6" y2="66.6" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="70.6" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">1k</text>
+<line x1="70" x2="780" y1="51.9" y2="51.9" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="55.9" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">2k</text>
+<text x="96.3" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">4</text>
+<text x="162.0" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">5</text>
+<text x="227.8" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">6</text>
+<text x="293.5" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">7</text>
+<text x="359.3" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">8</text>
+<text x="425.0" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">9</text>
+<text x="490.7" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">10</text>
+<text x="556.5" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">11</text>
+<text x="622.2" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">12</text>
+<text x="688.0" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">13</text>
+<text x="753.7" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">14</text>
+<line x1="70" x2="780" y1="354" y2="354" stroke="var(--axe, #b3b3b3)" stroke-width="1"/>
+<text x="425.0" y="394" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">N</text>
+<text x="16" y="197.0" text-anchor="middle" transform="rotate(-90 16 197.0)" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">temps de l&#x27;algorithme (ms)</text>
+<line x1="70" x2="780" y1="66.6" y2="66.6" stroke="var(--texte-2, #666666)" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="786" y="70.6" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">1 s</text>
+<polyline points="96.3,345.4 162.0,336.8 227.8,313.4 293.5,288.6 359.3,257.9 425.0,226.8 490.7,194.8 556.5,160.3 622.2,124.6 688.0,87.2 753.7,48.6" fill="none" stroke="var(--serie-1, #257de0)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="96.3" cy="345.4" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="162.0" cy="336.8" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="227.8" cy="313.4" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="293.5" cy="288.6" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="359.3" cy="257.9" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="425.0" cy="226.8" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="490.7" cy="194.8" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="556.5" cy="160.3" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="622.2" cy="124.6" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="688.0" cy="87.2" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="753.7" cy="48.6" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<polyline points="96.3,345.4 162.0,336.8 227.8,322.0 293.5,298.7 359.3,270.8 425.0,240.8 490.7,212.1 556.5,177.8 622.2,141.7 688.0,104.8 753.7,66.4" fill="none" stroke="var(--serie-2, #f47230)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="96.3" cy="345.4" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="162.0" cy="336.8" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="227.8" cy="322.0" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="293.5" cy="298.7" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="359.3" cy="270.8" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="425.0" cy="240.8" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="490.7" cy="212.1" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="556.5" cy="177.8" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="622.2" cy="141.7" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="688.0" cy="104.8" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="753.7" cy="66.4" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle class="cible" cx="96.3" cy="345.4" r="12" fill="transparent" data-info="&lt;b&gt;Go E1&lt;/b&gt; · N = 4&lt;br&gt;0.002 ms&lt;br&gt;16 noeuds"/>
+<circle class="cible" cx="162.0" cy="336.8" r="12" fill="transparent" data-info="&lt;b&gt;Go E1&lt;/b&gt; · N = 5&lt;br&gt;0.003 ms&lt;br&gt;53 noeuds"/>
+<circle class="cible" cx="227.8" cy="313.4" r="12" fill="transparent" data-info="&lt;b&gt;Go E1&lt;/b&gt; · N = 6&lt;br&gt;0.009 ms&lt;br&gt;152 noeuds"/>
+<circle class="cible" cx="293.5" cy="288.6" r="12" fill="transparent" data-info="&lt;b&gt;Go E1&lt;/b&gt; · N = 7&lt;br&gt;0.029 ms&lt;br&gt;551 noeuds"/>
+<circle class="cible" cx="359.3" cy="257.9" r="12" fill="transparent" data-info="&lt;b&gt;Go E1&lt;/b&gt; · N = 8&lt;br&gt;0.123 ms&lt;br&gt;2056 noeuds"/>
+<circle class="cible" cx="425.0" cy="226.8" r="12" fill="transparent" data-info="&lt;b&gt;Go E1&lt;/b&gt; · N = 9&lt;br&gt;0.532 ms&lt;br&gt;8393 noeuds"/>
+<circle class="cible" cx="490.7" cy="194.8" r="12" fill="transparent" data-info="&lt;b&gt;Go E1&lt;/b&gt; · N = 10&lt;br&gt;2.396 ms&lt;br&gt;35538 noeuds"/>
+<circle class="cible" cx="556.5" cy="160.3" r="12" fill="transparent" data-info="&lt;b&gt;Go E1&lt;/b&gt; · N = 11&lt;br&gt;12.132 ms&lt;br&gt;166925 noeuds"/>
+<circle class="cible" cx="622.2" cy="124.6" r="12" fill="transparent" data-info="&lt;b&gt;Go E1&lt;/b&gt; · N = 12&lt;br&gt;65.282 ms&lt;br&gt;856188 noeuds"/>
+<circle class="cible" cx="688.0" cy="87.2" r="12" fill="transparent" data-info="&lt;b&gt;Go E1&lt;/b&gt; · N = 13&lt;br&gt;380.005 ms&lt;br&gt;4674889 noeuds"/>
+<circle class="cible" cx="753.7" cy="48.6" r="12" fill="transparent" data-info="&lt;b&gt;Go E1&lt;/b&gt; · N = 14&lt;br&gt;2334.771 ms&lt;br&gt;27358552 noeuds"/>
+<circle class="cible" cx="96.3" cy="345.4" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 4&lt;br&gt;0.002 ms&lt;br&gt;16 noeuds"/>
+<circle class="cible" cx="162.0" cy="336.8" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 5&lt;br&gt;0.003 ms&lt;br&gt;53 noeuds"/>
+<circle class="cible" cx="227.8" cy="322.0" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 6&lt;br&gt;0.006 ms&lt;br&gt;152 noeuds"/>
+<circle class="cible" cx="293.5" cy="298.7" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 7&lt;br&gt;0.018 ms&lt;br&gt;551 noeuds"/>
+<circle class="cible" cx="359.3" cy="270.8" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 8&lt;br&gt;0.067 ms&lt;br&gt;2056 noeuds"/>
+<circle class="cible" cx="425.0" cy="240.8" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 9&lt;br&gt;0.275 ms&lt;br&gt;8393 noeuds"/>
+<circle class="cible" cx="490.7" cy="212.1" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 10&lt;br&gt;1.062 ms&lt;br&gt;35538 noeuds"/>
+<circle class="cible" cx="556.5" cy="177.8" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 11&lt;br&gt;5.326 ms&lt;br&gt;166925 noeuds"/>
+<circle class="cible" cx="622.2" cy="141.7" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 12&lt;br&gt;29.248 ms&lt;br&gt;856188 noeuds"/>
+<circle class="cible" cx="688.0" cy="104.8" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 13&lt;br&gt;165.517 ms&lt;br&gt;4674889 noeuds"/>
+<circle class="cible" cx="753.7" cy="66.4" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 14&lt;br&gt;1012.319 ms&lt;br&gt;27358552 noeuds"/>
+</svg>
+<h2>Tous les placements : temps par noeud</h2>
+<p class="note">Temps de l&#x27;algorithme divisé par NOEUDS (mesures de plus de 0,1 ms seulement). À nombre de noeuds égal, l&#x27;écart entre E1 et E2 vient uniquement du coût d&#x27;un noeud.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" role="img" aria-label="temps par noeud (ns) en fonction de N" style="width:100%;height:auto;display:block;overflow:visible">
+<circle cx="75" cy="14" r="5" fill="var(--serie-1, #257de0)"/>
+<text x="85" y="18" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">Go E1</text>
+<circle cx="142.5" cy="14" r="5" fill="var(--serie-2, #f47230)"/>
+<text x="152.5" y="18" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">Go E2</text>
+<line x1="70" x2="780" y1="353.3" y2="353.3" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="357.3" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">20</text>
+<line x1="70" x2="780" y1="198.7" y2="198.7" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="202.7" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">50</text>
+<line x1="70" x2="780" y1="81.7" y2="81.7" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="85.7" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">100</text>
+<text x="96.3" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">8</text>
+<text x="205.9" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">9</text>
+<text x="315.4" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">10</text>
+<text x="425.0" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">11</text>
+<text x="534.6" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">12</text>
+<text x="644.1" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">13</text>
+<text x="753.7" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">14</text>
+<line x1="70" x2="780" y1="354" y2="354" stroke="var(--axe, #b3b3b3)" stroke-width="1"/>
+<text x="425.0" y="394" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">N</text>
+<text x="16" y="197.0" text-anchor="middle" transform="rotate(-90 16 197.0)" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">temps par noeud (ns)</text>
+<polyline points="96.3,168.4 205.9,158.6 315.4,148.2 425.0,135.5 534.6,127.5 644.1,116.7 753.7,108.4" fill="none" stroke="var(--serie-1, #257de0)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="96.3" cy="168.4" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="205.9" cy="158.6" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="315.4" cy="148.2" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="425.0" cy="135.5" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="534.6" cy="127.5" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="644.1" cy="116.7" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="753.7" cy="108.4" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<polyline points="205.9,270.0 315.4,285.6 425.0,274.5 534.6,263.0 644.1,256.9 753.7,249.5" fill="none" stroke="var(--serie-2, #f47230)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="205.9" cy="270.0" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="315.4" cy="285.6" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="425.0" cy="274.5" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="534.6" cy="263.0" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="644.1" cy="256.9" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="753.7" cy="249.5" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle class="cible" cx="96.3" cy="168.4" r="12" fill="transparent" data-info="&lt;b&gt;Go E1&lt;/b&gt; · N = 8&lt;br&gt;59.8 ns / noeud&lt;br&gt;2056 noeuds"/>
+<circle class="cible" cx="205.9" cy="158.6" r="12" fill="transparent" data-info="&lt;b&gt;Go E1&lt;/b&gt; · N = 9&lt;br&gt;63.4 ns / noeud&lt;br&gt;8393 noeuds"/>
+<circle class="cible" cx="315.4" cy="148.2" r="12" fill="transparent" data-info="&lt;b&gt;Go E1&lt;/b&gt; · N = 10&lt;br&gt;67.4 ns / noeud&lt;br&gt;35538 noeuds"/>
+<circle class="cible" cx="425.0" cy="135.5" r="12" fill="transparent" data-info="&lt;b&gt;Go E1&lt;/b&gt; · N = 11&lt;br&gt;72.7 ns / noeud&lt;br&gt;166925 noeuds"/>
+<circle class="cible" cx="534.6" cy="127.5" r="12" fill="transparent" data-info="&lt;b&gt;Go E1&lt;/b&gt; · N = 12&lt;br&gt;76.2 ns / noeud&lt;br&gt;856188 noeuds"/>
+<circle class="cible" cx="644.1" cy="116.7" r="12" fill="transparent" data-info="&lt;b&gt;Go E1&lt;/b&gt; · N = 13&lt;br&gt;81.3 ns / noeud&lt;br&gt;4674889 noeuds"/>
+<circle class="cible" cx="753.7" cy="108.4" r="12" fill="transparent" data-info="&lt;b&gt;Go E1&lt;/b&gt; · N = 14&lt;br&gt;85.3 ns / noeud&lt;br&gt;27358552 noeuds"/>
+<circle class="cible" cx="205.9" cy="270.0" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 9&lt;br&gt;32.8 ns / noeud&lt;br&gt;8393 noeuds"/>
+<circle class="cible" cx="315.4" cy="285.6" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 10&lt;br&gt;29.9 ns / noeud&lt;br&gt;35538 noeuds"/>
+<circle class="cible" cx="425.0" cy="274.5" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 11&lt;br&gt;31.9 ns / noeud&lt;br&gt;166925 noeuds"/>
+<circle class="cible" cx="534.6" cy="263.0" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 12&lt;br&gt;34.2 ns / noeud&lt;br&gt;856188 noeuds"/>
+<circle class="cible" cx="644.1" cy="256.9" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 13&lt;br&gt;35.4 ns / noeud&lt;br&gt;4674889 noeuds"/>
+<circle class="cible" cx="753.7" cy="249.5" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 14&lt;br&gt;37.0 ns / noeud&lt;br&gt;27358552 noeuds"/>
+</svg>
+<h2>Un placement : E2 (backtracking) contre E3 (min-conflits)</h2>
+<p class="note">Échelles logarithmiques. E3 est aussi mesuré pour N = 100, 1 000 et 10 000.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" role="img" aria-label="temps de l&#x27;algorithme (ms) en fonction de N" style="width:100%;height:auto;display:block;overflow:visible">
+<circle cx="75" cy="14" r="5" fill="var(--serie-1, #257de0)"/>
+<text x="85" y="18" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">Go E2</text>
+<circle cx="142.5" cy="14" r="5" fill="var(--serie-2, #f47230)"/>
+<text x="152.5" y="18" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">Go E3</text>
+<line x1="70" x2="780" y1="349.1" y2="349.1" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="353.1" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">0.005</text>
+<line x1="70" x2="780" y1="334.0" y2="334.0" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="338.0" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">0.01</text>
+<line x1="70" x2="780" y1="318.9" y2="318.9" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="322.9" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">0.02</text>
+<line x1="70" x2="780" y1="298.9" y2="298.9" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="302.9" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">0.05</text>
+<line x1="70" x2="780" y1="283.7" y2="283.7" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="287.7" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">0.1</text>
+<line x1="70" x2="780" y1="268.6" y2="268.6" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="272.6" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">0.2</text>
+<line x1="70" x2="780" y1="248.6" y2="248.6" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="252.6" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">0.5</text>
+<line x1="70" x2="780" y1="233.4" y2="233.4" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="237.4" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">1</text>
+<line x1="70" x2="780" y1="218.3" y2="218.3" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="222.3" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">2</text>
+<line x1="70" x2="780" y1="198.3" y2="198.3" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="202.3" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">5</text>
+<line x1="70" x2="780" y1="183.2" y2="183.2" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="187.2" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">10</text>
+<line x1="70" x2="780" y1="168.0" y2="168.0" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="172.0" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">20</text>
+<line x1="70" x2="780" y1="148.0" y2="148.0" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="152.0" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">50</text>
+<line x1="70" x2="780" y1="132.9" y2="132.9" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="136.9" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">100</text>
+<line x1="70" x2="780" y1="117.8" y2="117.8" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="121.8" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">200</text>
+<line x1="70" x2="780" y1="97.8" y2="97.8" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="101.8" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">500</text>
+<line x1="70" x2="780" y1="82.6" y2="82.6" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="86.6" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">1k</text>
+<line x1="70" x2="780" y1="67.5" y2="67.5" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="71.5" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">2k</text>
+<line x1="70" x2="780" y1="47.5" y2="47.5" stroke="var(--grille, #e6e6e6)" stroke-width="1"/>
+<text x="62" y="51.5" text-anchor="end" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">5k</text>
+<text x="108.4" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">10</text>
+<text x="174.1" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">20</text>
+<text x="260.9" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">50</text>
+<text x="326.5" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">100</text>
+<text x="392.2" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">200</text>
+<text x="479.0" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">500</text>
+<text x="544.6" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">1k</text>
+<text x="610.3" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">2k</text>
+<text x="697.1" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">5k</text>
+<text x="762.7" y="372" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">10k</text>
+<line x1="70" x2="780" y1="354" y2="354" stroke="var(--axe, #b3b3b3)" stroke-width="1"/>
+<text x="425.0" y="394" text-anchor="middle" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">N</text>
+<text x="16" y="197.0" text-anchor="middle" transform="rotate(-90 16 197.0)" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">temps de l&#x27;algorithme (ms)</text>
+<line x1="70" x2="780" y1="82.6" y2="82.6" stroke="var(--texte-2, #666666)" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="786" y="86.6" fill="var(--texte-2, #666666)" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' font-size="12">1 s</text>
+<polyline points="87.3,345.1 125.7,328.3 152.9,248.5 174.1,183.0 191.3,167.2 205.9,123.9 218.6,48.9" fill="none" stroke="var(--serie-1, #257de0)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="87.3" cy="345.1" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="125.7" cy="328.3" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="152.9" cy="248.5" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="174.1" cy="183.0" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="191.3" cy="167.2" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="205.9" cy="123.9" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="218.6" cy="48.9" r="4.5" fill="var(--serie-1, #257de0)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<polyline points="87.3,328.3 125.7,325.1 152.9,322.4 174.1,315.8 191.3,306.0 205.9,322.4 218.6,315.8 326.5,303.7 544.6,228.2 762.7,134.2" fill="none" stroke="var(--serie-2, #f47230)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="87.3" cy="328.3" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="125.7" cy="325.1" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="152.9" cy="322.4" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="174.1" cy="315.8" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="191.3" cy="306.0" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="205.9" cy="322.4" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="218.6" cy="315.8" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="326.5" cy="303.7" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="544.6" cy="228.2" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle cx="762.7" cy="134.2" r="4.5" fill="var(--serie-2, #f47230)" stroke="var(--surface, #ffffff)" stroke-width="2"/>
+<circle class="cible" cx="87.3" cy="345.1" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 8&lt;br&gt;0.006 ms&lt;br&gt;113 noeuds"/>
+<circle class="cible" cx="125.7" cy="328.3" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 12&lt;br&gt;0.013 ms&lt;br&gt;261 noeuds"/>
+<circle class="cible" cx="152.9" cy="248.5" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 16&lt;br&gt;0.502 ms&lt;br&gt;10052 noeuds"/>
+<circle class="cible" cx="174.1" cy="183.0" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 20&lt;br&gt;10.085 ms&lt;br&gt;199635 noeuds"/>
+<circle class="cible" cx="191.3" cy="167.2" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 24&lt;br&gt;20.794 ms&lt;br&gt;411608 noeuds"/>
+<circle class="cible" cx="205.9" cy="123.9" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 28&lt;br&gt;150.947 ms&lt;br&gt;3006298 noeuds"/>
+<circle class="cible" cx="218.6" cy="48.9" r="12" fill="transparent" data-info="&lt;b&gt;Go E2&lt;/b&gt; · N = 32&lt;br&gt;4696.138 ms&lt;br&gt;87491425 noeuds"/>
+<circle class="cible" cx="87.3" cy="328.3" r="12" fill="transparent" data-info="&lt;b&gt;Go E3&lt;/b&gt; · N = 8&lt;br&gt;0.013 ms&lt;br&gt;50 noeuds"/>
+<circle class="cible" cx="125.7" cy="325.1" r="12" fill="transparent" data-info="&lt;b&gt;Go E3&lt;/b&gt; · N = 12&lt;br&gt;0.015 ms&lt;br&gt;205 noeuds"/>
+<circle class="cible" cx="152.9" cy="322.4" r="12" fill="transparent" data-info="&lt;b&gt;Go E3&lt;/b&gt; · N = 16&lt;br&gt;0.017 ms&lt;br&gt;31 noeuds"/>
+<circle class="cible" cx="174.1" cy="315.8" r="12" fill="transparent" data-info="&lt;b&gt;Go E3&lt;/b&gt; · N = 20&lt;br&gt;0.023 ms&lt;br&gt;123 noeuds"/>
+<circle class="cible" cx="191.3" cy="306.0" r="12" fill="transparent" data-info="&lt;b&gt;Go E3&lt;/b&gt; · N = 24&lt;br&gt;0.036 ms&lt;br&gt;141 noeuds"/>
+<circle class="cible" cx="205.9" cy="322.4" r="12" fill="transparent" data-info="&lt;b&gt;Go E3&lt;/b&gt; · N = 28&lt;br&gt;0.017 ms&lt;br&gt;41 noeuds"/>
+<circle class="cible" cx="218.6" cy="315.8" r="12" fill="transparent" data-info="&lt;b&gt;Go E3&lt;/b&gt; · N = 32&lt;br&gt;0.023 ms&lt;br&gt;202 noeuds"/>
+<circle class="cible" cx="326.5" cy="303.7" r="12" fill="transparent" data-info="&lt;b&gt;Go E3&lt;/b&gt; · N = 100&lt;br&gt;0.040 ms&lt;br&gt;149 noeuds"/>
+<circle class="cible" cx="544.6" cy="228.2" r="12" fill="transparent" data-info="&lt;b&gt;Go E3&lt;/b&gt; · N = 1000&lt;br&gt;1.272 ms&lt;br&gt;718 noeuds"/>
+<circle class="cible" cx="762.7" cy="134.2" r="12" fill="transparent" data-info="&lt;b&gt;Go E3&lt;/b&gt; · N = 10000&lt;br&gt;94.358 ms&lt;br&gt;6200 noeuds"/>
+</svg>
+<h2>Tableau : un placement</h2>
+<p class="note">Médiane de TEMPS_MS (5 exécutions). Les NOEUDS de E3 dépendent du langage : voir graphes_e3.html.</p>
+<div class="table-bloc"><table><thead><tr><th>N</th><th>NOEUDS E1</th><th>ms Go E1</th><th>NOEUDS E2</th><th>ms Go E2</th><th>ms Go E3</th></tr></thead><tbody><tr><td>8</td><td>113</td><td>0.008</td><td>113</td><td>0.006</td><td>0.013</td></tr><tr><td>12</td><td>261</td><td>0.020</td><td>261</td><td>0.013</td><td>0.015</td></tr><tr><td>16</td><td>10052</td><td>0.934</td><td>10052</td><td>0.502</td><td>0.017</td></tr><tr><td>20</td><td>199635</td><td>21.520</td><td>199635</td><td>10.085</td><td>0.023</td></tr><tr><td>24</td><td>411608</td><td>54.481</td><td>411608</td><td>20.794</td><td>0.036</td></tr><tr><td>28</td><td>3006298</td><td>489.892</td><td>3006298</td><td>150.947</td><td>0.017</td></tr><tr><td>32</td><td>87491425</td><td>17712.568</td><td>87491425</td><td>4696.138</td><td>0.023</td></tr><tr><td>100</td><td></td><td></td><td></td><td></td><td>0.040</td></tr><tr><td>1000</td><td></td><td></td><td></td><td></td><td>1.272</td></tr><tr><td>10000</td><td></td><td></td><td></td><td></td><td>94.358</td></tr></tbody></table></div>
+<h2>Tableau : tous les placements</h2>
+<p class="note">Médiane de TEMPS_MS (5 exécutions).</p>
+<div class="table-bloc"><table><thead><tr><th>N</th><th>NOEUDS E1</th><th>ms Go E1</th><th>NOEUDS E2</th><th>ms Go E2</th></tr></thead><tbody><tr><td>4</td><td>16</td><td>0.002</td><td>16</td><td>0.002</td></tr><tr><td>5</td><td>53</td><td>0.003</td><td>53</td><td>0.003</td></tr><tr><td>6</td><td>152</td><td>0.009</td><td>152</td><td>0.006</td></tr><tr><td>7</td><td>551</td><td>0.029</td><td>551</td><td>0.018</td></tr><tr><td>8</td><td>2056</td><td>0.123</td><td>2056</td><td>0.067</td></tr><tr><td>9</td><td>8393</td><td>0.532</td><td>8393</td><td>0.275</td></tr><tr><td>10</td><td>35538</td><td>2.396</td><td>35538</td><td>1.062</td></tr><tr><td>11</td><td>166925</td><td>12.132</td><td>166925</td><td>5.326</td></tr><tr><td>12</td><td>856188</td><td>65.282</td><td>856188</td><td>29.248</td></tr><tr><td>13</td><td>4674889</td><td>380.005</td><td>4674889</td><td>165.517</td></tr><tr><td>14</td><td>27358552</td><td>2334.771</td><td>27358552</td><td>1012.319</td></tr></tbody></table></div>
+<h2>Tableau : pic de mémoire</h2>
+<p class="note">Pic mesuré par c/lanceur_memoire, runtime du langage compris. E3 1 ne calcule rien : c&#x27;est la mémoire de base de chaque langage.</p>
+<div class="table-bloc"><table><thead><tr><th>cas</th><th>mémoire Go (Ko)</th></tr></thead><tbody><tr><td>E1 8</td><td>4496</td></tr><tr><td>E1 12</td><td>4544</td></tr><tr><td>E1 16</td><td>4576</td></tr><tr><td>E1 20</td><td>4656</td></tr><tr><td>E1 24</td><td>4576</td></tr><tr><td>E1 28</td><td>4592</td></tr><tr><td>E1 32</td><td>4544</td></tr><tr><td>E1 4 tout</td><td>4512</td></tr><tr><td>E1 5 tout</td><td>4528</td></tr><tr><td>E1 6 tout</td><td>4432</td></tr><tr><td>E1 7 tout</td><td>4688</td></tr><tr><td>E1 8 tout</td><td>4480</td></tr><tr><td>E1 9 tout</td><td>4480</td></tr><tr><td>E1 10 tout</td><td>4560</td></tr><tr><td>E1 11 tout</td><td>4512</td></tr><tr><td>E1 12 tout</td><td>4528</td></tr><tr><td>E1 13 tout</td><td>4432</td></tr><tr><td>E1 14 tout</td><td>4560</td></tr><tr><td>E2 8</td><td>4560</td></tr><tr><td>E2 12</td><td>4512</td></tr><tr><td>E2 16</td><td>4560</td></tr><tr><td>E2 20</td><td>4544</td></tr><tr><td>E2 24</td><td>4512</td></tr><tr><td>E2 28</td><td>4624</td></tr><tr><td>E2 32</td><td>4592</td></tr><tr><td>E2 4 tout</td><td>4544</td></tr><tr><td>E2 5 tout</td><td>4512</td></tr><tr><td>E2 6 tout</td><td>4480</td></tr><tr><td>E2 7 tout</td><td>4512</td></tr><tr><td>E2 8 tout</td><td>4496</td></tr><tr><td>E2 9 tout</td><td>4432</td></tr><tr><td>E2 10 tout</td><td>4544</td></tr><tr><td>E2 11 tout</td><td>4512</td></tr><tr><td>E2 12 tout</td><td>4512</td></tr><tr><td>E2 13 tout</td><td>4528</td></tr><tr><td>E2 14 tout</td><td>4432</td></tr><tr><td>E3 1</td><td>4544</td></tr><tr><td>E3 8</td><td>4592</td></tr><tr><td>E3 12</td><td>4624</td></tr><tr><td>E3 16</td><td>4448</td></tr><tr><td>E3 20</td><td>4464</td></tr><tr><td>E3 24</td><td>4528</td></tr><tr><td>E3 28</td><td>4608</td></tr><tr><td>E3 32</td><td>4624</td></tr><tr><td>E3 100</td><td>4592</td></tr><tr><td>E3 1000</td><td>4608</td></tr><tr><td>E3 10000</td><td>5264</td></tr></tbody></table></div>
+
+</main>
+<div id="bulle"></div>
+<script>
+const bulle = document.getElementById("bulle");
+document.querySelectorAll(".cible").forEach(function (c) {
+  c.addEventListener("mouseenter", function () { bulle.innerHTML = c.dataset.info; bulle.style.display = "block"; });
+  c.addEventListener("mousemove", function (e) {
+    const x = Math.min(e.clientX + 12, window.innerWidth - bulle.offsetWidth - 8);
+    bulle.style.left = x + "px"; bulle.style.top = (e.clientY + 12) + "px";
+  });
+  c.addEventListener("mouseleave", function () { bulle.style.display = "none"; });
+});
+</script>
+</body>
+</html>
