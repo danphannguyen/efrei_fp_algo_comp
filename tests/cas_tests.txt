@@ -64,7 +64,7 @@ E2 8 TOUT
 # E3 n'accepte pas l'option "tout"
 E3 8 tout
 # algorithme inconnu ou mal écrit
-E4 8
+E5 8
 e1 8
 # nombre d'arguments incorrect
 E1

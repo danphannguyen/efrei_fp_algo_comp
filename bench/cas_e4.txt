@@ -1,0 +1,13 @@
+# Mesures : E4 (construction explicite en O(N)).
+#
+#   python3 scripts/mesurer.py --cmd c/main --langage C --cas bench/cas_e4.txt --sortie results/mesures_e4.csv
+E4 1
+E4 8
+E4 16
+E4 32
+E4 100
+E4 1000
+E4 10000
+E4 40000
+E4 100000
+E4 1000000

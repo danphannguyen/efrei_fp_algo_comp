@@ -1,0 +1,31 @@
+# Cas de test pour E4 (construction directe en escalier, version C uniquement),
+# contrôlés par scripts/verifier.py.
+# Un cas par ligne : <algorithme> <N>
+#
+# Lancement (depuis le dossier principal du projet) :
+#   python3 scripts/verifier.py --cmd c/main --cas tests/cas_tests_e4.txt
+
+# Cas limites : N = 1, 2, 3 (aucun placement pour 2 et 3)
+E4 1
+E4 2
+E4 3
+
+# Petites tailles couvrant les 3 cas N mod 6 (0, 1, 2, 3, 4, 5)
+E4 4
+E4 5
+E4 6
+E4 7
+E4 8
+E4 9
+E4 10
+E4 14
+E4 15
+E4 20
+E4 21
+
+# Tailles moyennes et grandes
+E4 32
+E4 100
+E4 1000
+E4 10000
+E4 100000

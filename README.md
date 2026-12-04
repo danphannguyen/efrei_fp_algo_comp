@@ -1,24 +1,25 @@
 # Projet final — Algorithmie comparative (Sujet D : problème des N reines)
 
 Placement de N caméras sur un parking N × N sans brouillage (ligne, colonne, diagonale),
-codé en **C** et en **Go** avec trois approches :
+codé en **C** et en **Go** avec trois approches principales et un complément en C :
 
-| Algorithme | Approche |
-|---|---|
-| `E1` | backtracking naïf (parcourt les caméras déjà posées) |
-| `E2` | backtracking avec tableaux d'occupation (colonnes et diagonales) |
-| `E3` | min-conflits : recherche locale, graine fixe (67) |
+| Algorithme | Approche | Langages |
+|---|---|---|
+| `E1` | backtracking naïf (parcourt les caméras déjà posées) | C, Go |
+| `E2` | backtracking avec tableaux d'occupation (colonnes et diagonales) | C, Go |
+| `E3` | min-conflits : recherche locale, graine fixe (67) | C, Go |
+| `E4` | complément : construction directe en escalier en O(N) | C uniquement |
 
 ## Organisation du dépôt
 
 ```
-c/          sources C, commun.c / commun.h (kit), Makefile, lanceur_memoire.c
-go/         sources Go, Makefile
-tests/      cas de test (cas_tests.txt pour comparer.py, cas_tests_e3.txt pour verifier.py)
-bench/      cas de mesure (placement, tous les placements, E3)
+c/          sources C (E1, E2, E3, complement), commun.c / commun.h (kit), Makefile, lanceur_memoire.c
+go/         sources Go (E1, E2, E3), Makefile
+tests/      cas de test (cas_tests.txt pour comparer.py, cas_tests_e3.txt et cas_tests_e4.txt pour verifier.py)
+bench/      cas de mesure (placement, tous les placements, E3, E4)
 scripts/    comparer.py et mesurer.py (kit), verifier.py, mesurer_e3.py, graphes.py, graphique.py
 results/    mesures (CSV) et graphiques (HTML + SVG)
-docs/       rapport d'analyse (PDF) et support d'oral
+docs/       rapport d'analyse (rapport.pdf), complément E4 (complement.pdf) et support d'oral
 ```
 
 Pas de dossier `data/` : le sujet D n'a pas de fichier d'entrée (seulement N).
@@ -45,13 +46,14 @@ cd go && make && cd ..     # go/main  (compile tous les .go du dossier)
 ./go/main <algorithme> <N> [tout]
 ```
 
-- `<algorithme>` : `E1`, `E2` ou `E3` (en majuscules) ;
-- sans option : cherche un placement ; avec `tout` : compte tous les placements (pas avec `E3`).
+- `<algorithme>` : `E1`, `E2`, `E3` (C et Go) ou `E4` (C uniquement, en majuscules) ;
+- sans option : cherche un placement ; avec `tout` : compte tous les placements (uniquement `E1` et `E2`).
 
 ```sh
 ./c/main E1 8          # SOLUTION 0 4 7 5 2 6 1 3 / NOEUDS 113
 ./go/main E2 8 tout    # SOLUTIONS 92 / NOEUDS 2056
 ./c/main E3 1000       # placement trouvé par min-conflits
+./c/main E4 10000      # construction directe en escalier (C uniquement)
 ```
 
 Le résultat est sur la sortie standard, le temps de l'algorithme sur la sortie d'erreur
@@ -67,6 +69,9 @@ python3 scripts/comparer.py --cmd1 c/main --cmd2 go/main --cas tests/cas_tests.t
 
 # E3 : C et Go n'ont pas le même générateur de hasard, on vérifie que chaque placement est valide
 python3 scripts/verifier.py --cmd c/main --cmd go/main --cas tests/cas_tests_e3.txt
+
+# E4 (complément en C uniquement) : vérification des 3 cas N mod 6 et des cas limites
+python3 scripts/verifier.py --cmd c/main --cas tests/cas_tests_e4.txt
 
 # Vérifier une seule sortie
 ./c/main E3 100 | python3 scripts/verifier.py 100
@@ -94,6 +99,13 @@ Comparaison C / Go de E3 à nombre de noeuds égal (N de 500 à 40 000) :
 python3 scripts/mesurer_e3.py
 ```
 
+Mesures du complément E4 (C uniquement, N jusqu'à 1 000 000) :
+
+```sh
+rm -f results/mesures_e4.csv
+python3 scripts/mesurer.py --cmd c/main --langage C --cas bench/cas_e4.txt --sortie results/mesures_e4.csv
+```
+
 ## Graphiques
 
 ```sh
@@ -105,4 +117,4 @@ python3 scripts/graphes.py
 | `results/graphes.html` | graphes et tableaux de E1, E2, E3 (à ouvrir dans un navigateur) |
 | `results/graphes_e3.html` | comparaison C / Go de E3 en fonction du nombre de noeuds |
 | `results/svg/*.svg` | chaque graphe seul, à insérer dans le rapport |
-| `results/mesures.csv`, `results/mesures_e3.csv`, `results/noeuds.csv` | données brutes |
+| `results/mesures.csv`, `results/mesures_e3.csv`, `results/mesures_e4.csv`, `results/noeuds.csv` | données brutes |
