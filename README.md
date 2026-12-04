@@ -32,7 +32,7 @@ Pas de dossier `data/` : le sujet D n'a pas de fichier d'entrée (seulement N).
 ## Compilation
 
 ```sh
-cd c  && make && cd ..     # c/main, c/exemple, c/lanceur_memoire  (gcc -std=c11 -O2 -Wall -Wextra)
+cd c  && make && cd ..     # c/main, c/lanceur_memoire  (gcc -std=c11 -O2 -Wall -Wextra)
 cd go && make && cd ..     # go/main  (compile tous les .go du dossier)
 ```
 

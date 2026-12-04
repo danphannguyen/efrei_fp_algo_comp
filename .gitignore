@@ -56,7 +56,6 @@ dkms.conf
 
 # Project compiled binaries
 c/main
-c/exemple
 c/lanceur_memoire
 go/main
 .DS_Store
