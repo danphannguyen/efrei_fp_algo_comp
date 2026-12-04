@@ -9,8 +9,8 @@ CFLAGS = -std=c11 -O2 -Wall -Wextra
 
 tout: main lanceur_memoire
 
-main: main.c E1.c E1.h E2.c E2.h E3.c E3.h commun.c commun.h
-	$(CC) $(CFLAGS) -o main main.c E1.c E2.c E3.c commun.c
+main: main.c E1.c E1.h E2.c E2.h E3.c E3.h complement.c complement.h commun.c commun.h
+	$(CC) $(CFLAGS) -o main main.c E1.c E2.c E3.c complement.c commun.c
 
 # Lanceur utilisé par scripts/mesurer.py pour mesurer la mémoire
 # (Linux, macOS et WSL uniquement, inutile sous Windows).

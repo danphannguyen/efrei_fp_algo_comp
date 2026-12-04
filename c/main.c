@@ -7,6 +7,7 @@
 #include "E1.h"
 #include "E2.h"
 #include "E3.h"
+#include "complement.h"
 
 int main(int argument_compteur, char *argument_valeur[])
 {
@@ -40,6 +41,12 @@ int main(int argument_compteur, char *argument_valeur[])
         initialiser_e3();
         placer_e3();
         liberer_e3();
+    } else if (strcmp(argument_valeur[1], "E4") == 0) {
+        if (mode_tout) {
+            erreur("l'option \"tout\" n'est pas disponible avec E4 (construction directe)");
+        }
+        initialiser_complement();
+        placer_complement();
     } else {
         erreur("algorithme inconnu : '%s'", argument_valeur[1]);
     }
